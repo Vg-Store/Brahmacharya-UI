@@ -78,7 +78,7 @@ export const TeachingsSection: React.FC = () => {
           <div className="w-full md:w-80 h-72 md:h-auto shrink-0 bg-gradient-to-br from-amber-950/50 via-stone-950 to-stone-900 relative overflow-hidden">
             {!imgError && (
               <img
-                src="/images/premanand_ji_wisdom_1790517214649.jpg"
+                src={`${import.meta.env.BASE_URL}images/premanand_ji_wisdom_1790517214649.jpg`}
                 alt="Pujya Shri Hit Premanand Govind Sharan Ji Maharaj"
                 referrerPolicy="no-referrer"
                 onError={() => setImgError(true)}

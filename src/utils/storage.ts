@@ -128,6 +128,9 @@ export function loadChallengeData(): ChallengeData {
       return getInitialChallengeData();
     }
     const today = getTodayDateString();
+    if (!parsed.startDate) {
+      parsed.startDate = today;
+    }
     if (!parsed.dailyLogs[today]) {
       parsed.dailyLogs[today] = createEmptyDailyLog(today);
     }

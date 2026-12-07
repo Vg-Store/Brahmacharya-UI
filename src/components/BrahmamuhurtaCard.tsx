@@ -72,7 +72,7 @@ export const BrahmamuhurtaCard: React.FC<BrahmamuhurtaCardProps> = ({
       <div className="relative h-28 w-full bg-gradient-to-br from-amber-950/50 via-stone-950 to-indigo-950/40 overflow-hidden">
         {!imgError && (
           <img
-            src="/images/brahmamuhurta_dawn_1790517184828.jpg"
+            src={`${import.meta.env.BASE_URL}images/brahmamuhurta_dawn_1790517184828.jpg`}
             alt="Brahmamuhurta Sacred Dawn"
             referrerPolicy="no-referrer"
             onError={() => setImgError(true)}

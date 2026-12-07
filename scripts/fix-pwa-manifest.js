@@ -3,7 +3,9 @@ import path from 'node:path';
 
 const outputDir = path.resolve('dist');
 const manifestPath = path.join(outputDir, 'manifest.webmanifest');
-const publicBase = '/';
+const publicBase =
+  process.env.VITE_BASE_PATH ||
+  (process.env.GITHUB_ACTIONS === 'true' ? '/Brahmacharya-UI/' : '/');
 
 const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
 manifest.id = publicBase;
