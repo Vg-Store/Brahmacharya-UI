@@ -3,7 +3,7 @@ import path from 'node:path';
 
 const outputDir = path.resolve('dist');
 const manifestPath = path.join(outputDir, 'manifest.webmanifest');
-const publicBase = '/Brahmacharya-UI/';
+const publicBase = '/';
 
 const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
 manifest.id = publicBase;
