@@ -1,0 +1,391 @@
+{
+  "startDate": "2026-09-29",
+  "targetDays": 180,
+  "sankalpText": "I firmly resolve to undertake this 6-Month Brahmacharya Sadhana.\nI recognize that I am Bhagwan ka Ansh.\nMy focus is Karma > Phala — detached from outcomes, anchoring in pure Execution.\nI establish Indriyavijay over my Eyes, Speech, Ears, and Touch.\nI rise in Brahmamuhurta, bathe without hot water, chant 'Aum Gam Ganapataye Namaha', and meditate in Siddhasana for 48 minutes.\nI follow Sattvic diet: no non-veg, no junk food, no water before/during/after meals, no excessively hot or spicy food.\nI strictly break the trap of: Planning → Information → Distraction → Overthinking → Living in the mind.\nI live with pure Dincharya, noble Character, and decisive Execution, keeping my Mann Prasanna.",
+  "sunriseTime": "05:45",
+  "solarLocation": {
+    "name": "Bengaluru, India",
+    "latitude": 12.9716,
+    "longitude": 77.5946,
+    "timezone": "Asia/Kolkata",
+    "isConfirmedAndLocked": true,
+    "lastVerified": "2026-09-29"
+  },
+  "dailyLogs": {
+    "2026-09-29": {
+      "date": "2026-09-29",
+      "morningReviewCompleted": false,
+      "eveningReviewCompleted": false,
+      "brahmamuhurtaWakeUp": false,
+      "brahmamuhurtaTimeNoted": "",
+      "bathWithoutHotWater": false,
+      "coldWaterBath": false,
+      "morningVisualisationDone": false,
+      "eveningVisualisationDone": false,
+      "dhyanaMinutes": 0,
+      "dhyanaCompleted": false,
+      "japCount": 0,
+      "malasCount": 0,
+      "dietChecks": {
+        "noNonVeg": false,
+        "noJunkFood": false,
+        "noWaterDuringMeals": false,
+        "noExcessSpicyHot": false
+      },
+      "indriyavijayChecks": {
+        "netraNoBadContent": false,
+        "netraNoLustfulImagination": false,
+        "netraNoLustfulGaze": false,
+        "vaaniPureSpeech": false,
+        "kaanPureListening": false,
+        "sparshPureTouch": false
+      },
+      "exercise": {
+        "completed": false,
+        "activity": "",
+        "durationMinutes": 0,
+        "intensity": "moderate",
+        "notes": ""
+      },
+      "trapAudit": {
+        "fellIntoPlanningTrap": false,
+        "consumedDistractionMedia": false,
+        "mediaDetails": [],
+        "overthinkingLivingInMind": false,
+        "actionExecutionDone": false,
+        "reflectionNote": ""
+      },
+      "missedDayReason": "",
+      "eveningReviewNotes": ""
+    },
+    "2026-09-30": {
+      "date": "2026-09-30",
+      "morningReviewCompleted": false,
+      "eveningReviewCompleted": false,
+      "brahmamuhurtaWakeUp": false,
+      "brahmamuhurtaTimeNoted": "",
+      "bathWithoutHotWater": false,
+      "coldWaterBath": false,
+      "morningVisualisationDone": false,
+      "eveningVisualisationDone": false,
+      "dhyanaMinutes": 0,
+      "dhyanaCompleted": false,
+      "japCount": 115,
+      "malasCount": 1,
+      "dietChecks": {
+        "noNonVeg": false,
+        "noJunkFood": false,
+        "noWaterDuringMeals": false,
+        "noExcessSpicyHot": false
+      },
+      "indriyavijayChecks": {
+        "netraNoBadContent": false,
+        "netraNoLustfulImagination": false,
+        "netraNoLustfulGaze": false,
+        "vaaniPureSpeech": false,
+        "kaanPureListening": false,
+        "sparshPureTouch": false
+      },
+      "exercise": {
+        "completed": false,
+        "activity": "",
+        "durationMinutes": 0,
+        "intensity": "moderate",
+        "notes": ""
+      },
+      "trapAudit": {
+        "fellIntoPlanningTrap": false,
+        "consumedDistractionMedia": false,
+        "mediaDetails": [],
+        "overthinkingLivingInMind": false,
+        "actionExecutionDone": false,
+        "reflectionNote": ""
+      },
+      "missedDayReason": "",
+      "eveningReviewNotes": ""
+    },
+    "2026-10-01": {
+      "date": "2026-10-01",
+      "morningReviewCompleted": false,
+      "eveningReviewCompleted": false,
+      "brahmamuhurtaWakeUp": false,
+      "brahmamuhurtaTimeNoted": "",
+      "bathWithoutHotWater": false,
+      "coldWaterBath": false,
+      "morningVisualisationDone": false,
+      "eveningVisualisationDone": false,
+      "dhyanaMinutes": 0,
+      "dhyanaCompleted": false,
+      "japCount": 0,
+      "malasCount": 0,
+      "dietChecks": {
+        "noNonVeg": false,
+        "noJunkFood": false,
+        "noWaterDuringMeals": false,
+        "noExcessSpicyHot": false
+      },
+      "indriyavijayChecks": {
+        "netraNoBadContent": false,
+        "netraNoLustfulImagination": false,
+        "netraNoLustfulGaze": false,
+        "vaaniPureSpeech": false,
+        "kaanPureListening": false,
+        "sparshPureTouch": false
+      },
+      "exercise": {
+        "completed": false,
+        "activity": "",
+        "durationMinutes": 0,
+        "intensity": "moderate",
+        "notes": ""
+      },
+      "trapAudit": {
+        "fellIntoPlanningTrap": false,
+        "consumedDistractionMedia": false,
+        "mediaDetails": [],
+        "overthinkingLivingInMind": false,
+        "actionExecutionDone": false,
+        "reflectionNote": ""
+      },
+      "missedDayReason": "",
+      "eveningReviewNotes": ""
+    },
+    "2026-10-02": {
+      "date": "2026-10-02",
+      "morningReviewCompleted": false,
+      "eveningReviewCompleted": false,
+      "brahmamuhurtaWakeUp": false,
+      "brahmamuhurtaTimeNoted": "",
+      "bathWithoutHotWater": false,
+      "coldWaterBath": false,
+      "morningVisualisationDone": false,
+      "eveningVisualisationDone": false,
+      "dhyanaMinutes": 0,
+      "dhyanaCompleted": false,
+      "japCount": 0,
+      "malasCount": 0,
+      "dietChecks": {
+        "noNonVeg": false,
+        "noJunkFood": false,
+        "noWaterDuringMeals": false,
+        "noExcessSpicyHot": false
+      },
+      "indriyavijayChecks": {
+        "netraNoBadContent": false,
+        "netraNoLustfulImagination": false,
+        "netraNoLustfulGaze": false,
+        "vaaniPureSpeech": false,
+        "kaanPureListening": false,
+        "sparshPureTouch": false
+      },
+      "exercise": {
+        "completed": false,
+        "activity": "",
+        "durationMinutes": 0,
+        "intensity": "moderate",
+        "notes": ""
+      },
+      "trapAudit": {
+        "fellIntoPlanningTrap": false,
+        "consumedDistractionMedia": false,
+        "mediaDetails": [],
+        "overthinkingLivingInMind": false,
+        "actionExecutionDone": false,
+        "reflectionNote": ""
+      },
+      "missedDayReason": "",
+      "eveningReviewNotes": ""
+    },
+    "2026-10-03": {
+      "date": "2026-10-03",
+      "morningReviewCompleted": false,
+      "eveningReviewCompleted": false,
+      "brahmamuhurtaWakeUp": false,
+      "brahmamuhurtaTimeNoted": "",
+      "bathWithoutHotWater": false,
+      "coldWaterBath": false,
+      "morningVisualisationDone": false,
+      "eveningVisualisationDone": false,
+      "dhyanaMinutes": 0,
+      "dhyanaCompleted": false,
+      "japCount": 0,
+      "malasCount": 0,
+      "dietChecks": {
+        "noNonVeg": false,
+        "noJunkFood": false,
+        "noWaterDuringMeals": false,
+        "noExcessSpicyHot": false
+      },
+      "indriyavijayChecks": {
+        "netraNoBadContent": false,
+        "netraNoLustfulImagination": false,
+        "netraNoLustfulGaze": false,
+        "vaaniPureSpeech": false,
+        "kaanPureListening": false,
+        "sparshPureTouch": false
+      },
+      "exercise": {
+        "completed": false,
+        "activity": "",
+        "durationMinutes": 0,
+        "intensity": "moderate",
+        "notes": ""
+      },
+      "trapAudit": {
+        "fellIntoPlanningTrap": false,
+        "consumedDistractionMedia": false,
+        "mediaDetails": [],
+        "overthinkingLivingInMind": false,
+        "actionExecutionDone": false,
+        "reflectionNote": ""
+      },
+      "missedDayReason": "",
+      "eveningReviewNotes": ""
+    },
+    "2026-11-07": {
+      "date": "2026-11-07",
+      "morningReviewCompleted": false,
+      "eveningReviewCompleted": false,
+      "brahmamuhurtaWakeUp": false,
+      "brahmamuhurtaTimeNoted": "",
+      "bathWithoutHotWater": false,
+      "coldWaterBath": false,
+      "morningVisualisationDone": false,
+      "eveningVisualisationDone": false,
+      "dhyanaMinutes": 0,
+      "dhyanaCompleted": false,
+      "japCount": 0,
+      "malasCount": 0,
+      "dietChecks": {
+        "noNonVeg": false,
+        "noJunkFood": false,
+        "noWaterDuringMeals": false,
+        "noExcessSpicyHot": false
+      },
+      "indriyavijayChecks": {
+        "netraNoBadContent": false,
+        "netraNoLustfulImagination": false,
+        "netraNoLustfulGaze": false,
+        "vaaniPureSpeech": false,
+        "kaanPureListening": false,
+        "sparshPureTouch": false
+      },
+      "exercise": {
+        "completed": false,
+        "activity": "",
+        "durationMinutes": 0,
+        "intensity": "moderate",
+        "notes": ""
+      },
+      "trapAudit": {
+        "fellIntoPlanningTrap": false,
+        "consumedDistractionMedia": false,
+        "mediaDetails": [],
+        "overthinkingLivingInMind": false,
+        "actionExecutionDone": false,
+        "reflectionNote": ""
+      },
+      "missedDayReason": "",
+      "eveningReviewNotes": ""
+    },
+    "2026-12-03": {
+      "date": "2026-12-03",
+      "morningReviewCompleted": false,
+      "eveningReviewCompleted": false,
+      "brahmamuhurtaWakeUp": false,
+      "brahmamuhurtaTimeNoted": "",
+      "bathWithoutHotWater": false,
+      "coldWaterBath": false,
+      "morningVisualisationDone": false,
+      "eveningVisualisationDone": false,
+      "dhyanaMinutes": 0,
+      "dhyanaCompleted": false,
+      "japCount": 0,
+      "malasCount": 0,
+      "dietChecks": {
+        "noNonVeg": false,
+        "noJunkFood": false,
+        "noWaterDuringMeals": false,
+        "noExcessSpicyHot": false
+      },
+      "indriyavijayChecks": {
+        "netraNoBadContent": false,
+        "netraNoLustfulImagination": false,
+        "netraNoLustfulGaze": false,
+        "vaaniPureSpeech": false,
+        "kaanPureListening": false,
+        "sparshPureTouch": false
+      },
+      "exercise": {
+        "completed": false,
+        "activity": "",
+        "durationMinutes": 0,
+        "intensity": "moderate",
+        "notes": ""
+      },
+      "trapAudit": {
+        "fellIntoPlanningTrap": false,
+        "consumedDistractionMedia": false,
+        "mediaDetails": [],
+        "overthinkingLivingInMind": false,
+        "actionExecutionDone": false,
+        "reflectionNote": ""
+      },
+      "missedDayReason": "",
+      "eveningReviewNotes": ""
+    },
+    "2026-12-07": {
+      "date": "2026-12-07",
+      "morningReviewCompleted": true,
+      "eveningReviewCompleted": true,
+      "brahmamuhurtaWakeUp": false,
+      "brahmamuhurtaTimeNoted": "",
+      "bathWithoutHotWater": true,
+      "coldWaterBath": true,
+      "morningVisualisationDone": false,
+      "eveningVisualisationDone": false,
+      "dhyanaMinutes": 0,
+      "dhyanaCompleted": false,
+      "japCount": 108,
+      "malasCount": 1,
+      "dietChecks": {
+        "noNonVeg": true,
+        "noJunkFood": false,
+        "noWaterDuringMeals": true,
+        "noExcessSpicyHot": true
+      },
+      "indriyavijayChecks": {
+        "netraNoBadContent": true,
+        "netraNoLustfulImagination": true,
+        "netraNoLustfulGaze": true,
+        "vaaniPureSpeech": true,
+        "kaanPureListening": true,
+        "sparshPureTouch": true
+      },
+      "exercise": {
+        "completed": false,
+        "activity": "",
+        "durationMinutes": 0,
+        "intensity": "moderate",
+        "notes": ""
+      },
+      "trapAudit": {
+        "fellIntoPlanningTrap": false,
+        "consumedDistractionMedia": false,
+        "mediaDetails": [],
+        "overthinkingLivingInMind": false,
+        "actionExecutionDone": true,
+        "reflectionNote": ""
+      },
+      "missedDayReason": "",
+      "eveningReviewNotes": ""
+    }
+  },
+  "customAffirmations": [
+    "I am Bhagwan ke Ansh; no cheap sensory urge has dominion over me.",
+    "Karma > Phala: I execute without anxiety for the outcome.",
+    "Siddhasana meditation purifies the dormant Ojas within.",
+    "Naam Jap is my supreme armor against lower desires.",
+    "Action over Planning: I do the physical work right now."
+  ]
+}

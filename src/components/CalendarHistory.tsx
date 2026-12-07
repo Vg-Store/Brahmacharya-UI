@@ -4,18 +4,16 @@ import {
   Download,
   Upload,
   Award,
-  CheckCircle2,
   Flame,
-  ShieldCheck,
   TrendingUp,
   AlertTriangle,
   ArrowRight,
-  CheckSquare,
-  Square,
-  Droplets,
-  Heart
+  CalendarOff,
+  CheckCircle2,
+  X,
+  Edit3,
 } from 'lucide-react';
-import { ChallengeData } from '../types';
+import { ChallengeData, DailyLog } from '../types';
 import {
   getDayStatus,
   calculateStreaks,
@@ -33,6 +31,8 @@ interface CalendarHistoryProps {
   selectedDate: string;
   onSelectDate: (date: string) => void;
   onImportData: (data: ChallengeData) => void;
+  onUpdateLogForDate: (date: string, updated: Partial<DailyLog>) => void;
+  onUpdateStartDate: (startDate: string) => void;
   onGoToTodayDincharya?: () => void;
 }
 
@@ -41,11 +41,17 @@ export const CalendarHistory: React.FC<CalendarHistoryProps> = ({
   selectedDate,
   onSelectDate,
   onImportData,
+  onUpdateLogForDate,
+  onUpdateStartDate,
   onGoToTodayDincharya,
 }) => {
   const todayStr = getTodayDateString();
   const currentDayNumber = calculateCurrentDayNumber(data.startDate, todayStr);
   const totalDays = data.targetDays || 180;
+
+  const [importStatus, setImportStatus] = useState<{ type: 'success' | 'error'; message: string } | null>(null);
+  const [editingStartDate, setEditingStartDate] = useState(false);
+  const [tempStartDate, setTempStartDate] = useState(data.startDate);
 
   // Unified metrics from the exact same daily records
   const streakInfo = calculateStreaks(data);
@@ -77,142 +83,206 @@ export const CalendarHistory: React.FC<CalendarHistoryProps> = ({
         const parsed = JSON.parse(evt.target?.result as string);
         if (parsed.startDate && parsed.dailyLogs) {
           onImportData(parsed);
-          alert('Sadhana records restored successfully!');
+          setTempStartDate(parsed.startDate);
+          setImportStatus({ type: 'success', message: 'Sadhana records restored successfully.' });
         } else {
-          alert('Invalid backup file format.');
+          setImportStatus({ type: 'error', message: 'Invalid backup file format. Expected startDate and dailyLogs.' });
         }
       } catch {
-        alert('Failed to parse backup file.');
+        setImportStatus({ type: 'error', message: 'Failed to parse backup JSON file.' });
       }
     };
     reader.readAsText(file);
+    e.target.value = '';
+  };
+
+  const handleSaveStartDate = () => {
+    if (tempStartDate && tempStartDate <= todayStr) {
+      onUpdateStartDate(tempStartDate);
+      setEditingStartDate(false);
+    }
   };
 
   return (
     <div className="space-y-6 max-w-5xl mx-auto">
       {/* 1. Header with Prominent Challenge Day Counter & Unified Streaks */}
-      <div className="bg-stone-900/90 border border-stone-800 rounded-3xl p-6 md:p-8 space-y-6 shadow-xl">
+      <section className="bg-stone-900/90 border border-stone-800 rounded-3xl p-6 md:p-8 space-y-6 shadow-xl">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-stone-800 pb-5">
           <div>
-            <div className="flex items-center gap-3">
-              <span className="font-display text-2xl md:text-3xl font-extrabold text-amber-400">
+            <div className="flex flex-wrap items-baseline gap-2.5">
+              <span className="font-display text-2xl md:text-3xl font-extrabold text-amber-400 tabular-nums">
                 Day {currentDayNumber} / {totalDays}
               </span>
-              <span className="text-xs font-mono px-2.5 py-1 rounded bg-amber-950/80 border border-amber-600/40 text-amber-300 font-semibold">
-                6-Month Mahavrat
+              <span className="text-xs font-mono text-stone-400">
+                · 6-Month Mahavrat
               </span>
             </div>
-            <p className="text-xs text-stone-400 mt-1">
-              Started on {data.startDate} · Real-time accountability across all 180 days
-            </p>
+
+            {editingStartDate ? (
+              <div className="flex flex-wrap items-center gap-2 mt-2">
+                <label className="text-xs text-stone-400" htmlFor="start-date-input">
+                  Start Date:
+                </label>
+                <input
+                  id="start-date-input"
+                  type="date"
+                  max={todayStr}
+                  value={tempStartDate}
+                  onChange={(e) => setTempStartDate(e.target.value)}
+                  className="bg-stone-950 border border-stone-700 rounded-lg px-2.5 py-1 text-xs font-mono text-stone-100 focus:outline-none focus:border-amber-500"
+                />
+                <button
+                  onClick={handleSaveStartDate}
+                  className="px-3 py-1 rounded-lg bg-amber-600 hover:bg-amber-500 text-stone-950 font-semibold text-xs cursor-pointer"
+                >
+                  Save
+                </button>
+                <button
+                  onClick={() => {
+                    setTempStartDate(data.startDate);
+                    setEditingStartDate(false);
+                  }}
+                  className="px-2 py-1 text-xs text-stone-400 hover:text-stone-200 cursor-pointer"
+                >
+                  Cancel
+                </button>
+              </div>
+            ) : (
+              <div className="flex flex-wrap items-center gap-2 text-xs text-stone-400 mt-1">
+                <span>Started on <strong className="font-mono text-stone-200">{data.startDate}</strong></span>
+                <button
+                  onClick={() => {
+                    setTempStartDate(data.startDate);
+                    setEditingStartDate(true);
+                  }}
+                  className="text-amber-400/80 hover:text-amber-300 inline-flex items-center gap-1 cursor-pointer"
+                  title="Edit challenge start date"
+                >
+                  <Edit3 className="w-3 h-3" />
+                  <span>Edit Start Date</span>
+                </button>
+              </div>
+            )}
           </div>
 
           {/* Backup & Restore */}
           <div className="flex items-center gap-2">
             <button
               onClick={handleExport}
-              className="px-3 py-1.5 rounded-xl bg-stone-950 border border-stone-800 text-stone-300 hover:text-white text-xs flex items-center gap-1.5 transition-colors"
+              className="px-3.5 py-2 rounded-xl bg-stone-950 border border-stone-800 text-stone-300 hover:text-white text-xs flex items-center gap-1.5 transition-colors cursor-pointer min-h-[40px] whitespace-nowrap shrink-0"
             >
               <Download className="w-3.5 h-3.5" />
               <span>Export</span>
             </button>
-            <label className="px-3 py-1.5 rounded-xl bg-stone-950 border border-stone-800 text-stone-300 hover:text-white text-xs flex items-center gap-1.5 transition-colors cursor-pointer">
+            <label className="px-3.5 py-2 rounded-xl bg-stone-950 border border-stone-800 text-stone-300 hover:text-white text-xs flex items-center gap-1.5 transition-colors cursor-pointer min-h-[40px] whitespace-nowrap shrink-0">
               <Upload className="w-3.5 h-3.5" />
-              <span>Restore</span>
+              <span>Restore (.json)</span>
               <input type="file" accept=".json" onChange={handleImport} className="hidden" />
             </label>
           </div>
         </div>
 
-        {/* Automatic Backup Protection Prompt */}
-        <div className="p-3.5 bg-stone-950/80 border border-amber-600/30 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
-          <div className="flex items-center gap-2.5">
-            <Download className="w-4 h-4 text-amber-400 shrink-0" />
-            <span className="text-stone-300">
-              <strong className="text-amber-300">Protect Your 6-Month Sadhana Data:</strong> Save a periodic offline backup snapshot to ensure your streaks and records are never lost.
-            </span>
-          </div>
-          <button
-            onClick={handleExport}
-            className="px-3.5 py-1.5 bg-amber-600 hover:bg-amber-500 text-stone-950 font-bold rounded-xl text-xs flex items-center gap-1.5 shrink-0 transition-colors self-start sm:self-auto"
+        {/* Inline Import Feedback Banner (replaces window.alert) */}
+        {importStatus && (
+          <div
+            className={`p-3 rounded-xl border text-xs flex items-center justify-between gap-2 ${
+              importStatus.type === 'success'
+                ? 'bg-emerald-950/60 border-emerald-600/50 text-emerald-200'
+                : 'bg-red-950/60 border-red-700/60 text-red-200'
+            }`}
           >
-            <Download className="w-3.5 h-3.5" />
-            <span>Download Backup (.json)</span>
-          </button>
-        </div>
+            <div className="flex items-center gap-2">
+              {importStatus.type === 'success' ? (
+                <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+              ) : (
+                <AlertTriangle className="w-4 h-4 text-red-400 shrink-0" />
+              )}
+              <span>{importStatus.message}</span>
+            </div>
+            <button
+              onClick={() => setImportStatus(null)}
+              className="p-1 text-stone-400 hover:text-white cursor-pointer"
+              aria-label="Dismiss notification"
+            >
+              <X className="w-3.5 h-3.5" />
+            </button>
+          </div>
+        )}
 
         {/* Unified Accountability Metrics */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-          {/* Overall Challenge Completion % */}
+          {/* Earned Completion */}
           <div className="p-4 rounded-2xl bg-stone-950/80 border border-stone-800 space-y-1">
-            <span className="text-[11px] uppercase tracking-wider text-amber-500/90 font-mono block">
-              Overall Completion %
+            <span className="text-xs text-amber-400 font-medium block">
+              Earned Completion
             </span>
             <div className="flex items-baseline gap-1.5">
-              <span className="font-mono text-2xl font-extrabold text-stone-100">
+              <span className="font-mono tabular-nums text-2xl font-extrabold text-stone-100">
                 {streakInfo.overallCompletionRate}%
               </span>
-              <span className="text-xs font-mono text-stone-500">
+              <span className="text-xs font-mono tabular-nums text-stone-400">
                 ({streakInfo.totalCompletedDays}/{totalDays}d)
               </span>
             </div>
-            <p className="text-[10px] text-stone-400 font-mono">
-              Calculated from unified daily records
+            <p className="text-[11px] text-stone-400 font-mono tabular-nums">
+              {streakInfo.elapsedConsistencyRate}% of {streakInfo.totalDaysElapsed}d elapsed
+            </p>
+          </div>
+
+          {/* Days Missed / Skipped */}
+          <div className="p-4 rounded-2xl bg-stone-950/80 border border-stone-800 space-y-1">
+            <span className="text-xs text-rose-400 font-medium flex items-center gap-1">
+              <CalendarOff className="w-3.5 h-3.5" />
+              <span>Skipped / Missed</span>
+            </span>
+            <div className="flex items-baseline gap-1.5">
+              <span className="font-mono tabular-nums text-2xl font-extrabold text-rose-300">
+                {streakInfo.totalMissedDays}
+              </span>
+              <span className="text-xs font-mono tabular-nums text-stone-400">
+                Missed · {streakInfo.totalPartialDays} Partial
+              </span>
+            </div>
+            <p className="text-[11px] text-stone-400 font-mono tabular-nums">
+              Out of {streakInfo.totalDaysElapsed}d since start
             </p>
           </div>
 
           {/* Current Streak */}
           <div className="p-4 rounded-2xl bg-stone-950/80 border border-stone-800 space-y-1">
-            <span className="text-[11px] uppercase tracking-wider text-orange-400 font-mono block flex items-center gap-1">
+            <span className="text-xs text-orange-400 font-medium flex items-center gap-1">
               <Flame className="w-3.5 h-3.5 fill-current" />
               <span>Current Streak</span>
             </span>
             <div className="flex items-baseline gap-1">
-              <span className="font-mono text-2xl font-extrabold text-orange-300">
+              <span className="font-mono tabular-nums text-2xl font-extrabold text-orange-300">
                 {streakInfo.currentStreak}
               </span>
               <span className="text-xs font-mono text-stone-400">Days</span>
             </div>
-            <p className="text-[10px] text-stone-400 font-mono">
-              Active consecutive complete days
+            <p className="text-[11px] text-stone-400">
+              Consecutive complete days
             </p>
           </div>
 
           {/* Longest Streak */}
           <div className="p-4 rounded-2xl bg-stone-950/80 border border-stone-800 space-y-1">
-            <span className="text-[11px] uppercase tracking-wider text-indigo-400 font-mono block flex items-center gap-1">
+            <span className="text-xs text-indigo-400 font-medium flex items-center gap-1">
               <Award className="w-3.5 h-3.5" />
               <span>Longest Streak</span>
             </span>
             <div className="flex items-baseline gap-1">
-              <span className="font-mono text-2xl font-extrabold text-indigo-300">
+              <span className="font-mono tabular-nums text-2xl font-extrabold text-indigo-300">
                 {streakInfo.longestStreak}
               </span>
               <span className="text-xs font-mono text-stone-400">Days</span>
             </div>
-            <p className="text-[10px] text-stone-400 font-mono">
-              Highest unbroken discipline record
-            </p>
-          </div>
-
-          {/* Days Elapsed */}
-          <div className="p-4 rounded-2xl bg-stone-950/80 border border-stone-800 space-y-1">
-            <span className="text-[11px] uppercase tracking-wider text-cyan-400 font-mono block flex items-center gap-1">
-              <ShieldCheck className="w-3.5 h-3.5" />
-              <span>Days Elapsed</span>
-            </span>
-            <div className="flex items-baseline gap-1">
-              <span className="font-mono text-2xl font-extrabold text-cyan-200">
-                {streakInfo.totalDaysElapsed}
-              </span>
-              <span className="text-xs font-mono text-stone-400">/ 180</span>
-            </div>
-            <p className="text-[10px] text-stone-400 font-mono">
-              {Math.max(0, totalDays - streakInfo.totalDaysElapsed)} days remaining
+            <p className="text-[11px] text-stone-400">
+              Peak unbroken streak
             </p>
           </div>
         </div>
-      </div>
+      </section>
 
       {/* 2. 6-Month Calendar Heatmap (All 180 Days) */}
       <SixMonthHeatmap
@@ -221,29 +291,29 @@ export const CalendarHistory: React.FC<CalendarHistoryProps> = ({
         onSelectDate={onSelectDate}
       />
 
-      {/* 3. Granular Selected Day Inspector (Supplementing Heatmap with Detailed Daily Audit) */}
-      <div className="bg-stone-900/90 border border-stone-800 rounded-3xl p-6 md:p-8 space-y-5 shadow-xl">
+      {/* 3. Granular Selected Day Inspector */}
+      <section className="bg-stone-900/90 border border-stone-800 rounded-3xl p-6 md:p-8 space-y-5 shadow-xl">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-stone-800 pb-3">
-          <div className="flex items-center gap-2">
-            <CalendarIcon className="w-5 h-5 text-amber-400" />
+          <div className="flex items-center gap-2.5">
+            <CalendarIcon className="w-5 h-5 text-amber-400 shrink-0" />
             <div>
-              <span className="text-xs uppercase tracking-wider text-amber-500 font-mono font-semibold block">
-                Daily Record Inspector
-              </span>
-              <h3 className="font-display text-lg font-bold text-stone-100">
-                Date: {selectedDate}
+              <p className="text-xs text-amber-400 font-mono">
+                Daily Record Inspector · Day {calculateCurrentDayNumber(data.startDate, selectedDate)}
+              </p>
+              <h3 className="font-display text-lg font-bold text-stone-100 font-mono tabular-nums">
+                {selectedDate}
               </h3>
             </div>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-3">
             <span
-              className={`px-3 py-1 rounded-full text-xs font-mono font-semibold uppercase ${
+              className={`text-xs font-mono tabular-nums font-semibold capitalize ${
                 selectedStatus === 'complete'
-                  ? 'bg-amber-500/20 text-amber-300 border border-amber-500/40'
+                  ? 'text-emerald-300'
                   : selectedStatus === 'partial'
-                  ? 'bg-amber-950/60 text-amber-400 border border-amber-800/60'
-                  : 'bg-stone-800 text-stone-500'
+                  ? 'text-amber-300'
+                  : 'text-rose-300'
               }`}
             >
               Status: {selectedStatus} ({selectedScore}%)
@@ -252,9 +322,9 @@ export const CalendarHistory: React.FC<CalendarHistoryProps> = ({
             {onGoToTodayDincharya && (
               <button
                 onClick={onGoToTodayDincharya}
-                className="px-3.5 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-500 text-stone-950 font-bold text-xs flex items-center gap-1.5 transition-colors"
+                className="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-stone-950 font-bold text-xs flex items-center gap-1.5 transition-colors cursor-pointer min-h-[38px] whitespace-nowrap shrink-0"
               >
-                <span>Edit in Dincharya</span>
+                <span>Open in Dincharya</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </button>
             )}
@@ -265,49 +335,67 @@ export const CalendarHistory: React.FC<CalendarHistoryProps> = ({
         {selectedLog ? (
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
             <div className="p-3 rounded-xl bg-stone-950 border border-stone-800">
-              <span className="text-stone-500 block text-[10px] uppercase">Brahmamuhurta:</span>
-              <strong className={selectedLog.brahmamuhurtaWakeUp ? 'text-emerald-400' : 'text-stone-500'}>
-                {selectedLog.brahmamuhurtaWakeUp ? '✓ Awakened' : '— Not Logged'}
+              <span className="text-stone-400 block text-[11px]">Brahmamuhurta</span>
+              <strong className={selectedLog.brahmamuhurtaWakeUp ? 'text-emerald-400' : 'text-stone-400'}>
+                {selectedLog.brahmamuhurtaWakeUp ? 'Awakened' : 'Not Logged'}
               </strong>
             </div>
 
             <div className="p-3 rounded-xl bg-stone-950 border border-stone-800">
-              <span className="text-stone-500 block text-[10px] uppercase">Bath Without Hot Water:</span>
-              <strong className={selectedLog.bathWithoutHotWater || selectedLog.coldWaterBath ? 'text-emerald-400' : 'text-stone-500'}>
-                {selectedLog.bathWithoutHotWater || selectedLog.coldWaterBath ? '✓ Completed' : '— Not Logged'}
+              <span className="text-stone-400 block text-[11px]">Bath Without Hot Water</span>
+              <strong className={selectedLog.bathWithoutHotWater || selectedLog.coldWaterBath ? 'text-emerald-400' : 'text-stone-400'}>
+                {selectedLog.bathWithoutHotWater || selectedLog.coldWaterBath ? 'Completed' : 'Not Logged'}
               </strong>
             </div>
 
             <div className="p-3 rounded-xl bg-stone-950 border border-stone-800">
-              <span className="text-stone-500 block text-[10px] uppercase">Dhyana (Siddhasana):</span>
-              <strong className={selectedLog.dhyanaMinutes >= 48 ? 'text-emerald-400' : 'text-amber-300'}>
+              <span className="text-stone-400 block text-[11px]">Dhyana (Siddhasana)</span>
+              <strong className={`font-mono tabular-nums ${selectedLog.dhyanaMinutes >= 48 ? 'text-emerald-400' : 'text-amber-300'}`}>
                 {selectedLog.dhyanaMinutes}m logged
               </strong>
             </div>
 
             <div className="p-3 rounded-xl bg-stone-950 border border-stone-800">
-              <span className="text-stone-500 block text-[10px] uppercase">Naam Jap (Malas):</span>
-              <strong className="text-amber-300">
+              <span className="text-stone-400 block text-[11px]">Naam Jap</span>
+              <strong className="text-amber-300 font-mono tabular-nums">
                 {selectedLog.malasCount || Math.floor((selectedLog.japCount || 0) / 108)} Malas ({selectedLog.japCount || 0})
               </strong>
             </div>
           </div>
         ) : (
-          <p className="text-xs text-stone-500 italic">
-            No entries recorded for this date yet.
+          <p className="text-xs text-stone-400">
+            No entries were logged for {selectedDate}.
           </p>
         )}
-      </div>
+
+        {/* Missed / Slip Reflection Note (wires up missedDayReason for any past/current missed or partial day) */}
+        {selectedStatus !== 'complete' && selectedDate <= todayStr && (
+          <div className="pt-2 border-t border-stone-800/80 space-y-1.5">
+            <label
+              htmlFor="missed-day-reason"
+              className="text-xs text-stone-300 font-medium block"
+            >
+              Why was this day missed or incomplete? (Optional honest note)
+            </label>
+            <input
+              id="missed-day-reason"
+              type="text"
+              value={selectedLog?.missedDayReason || ''}
+              onChange={(e) => onUpdateLogForDate(selectedDate, { missedDayReason: e.target.value })}
+              placeholder="e.g. Drifted into YouTube/overthinking, skipped morning check-in, travel..."
+              className="w-full bg-stone-950 border border-stone-800 rounded-xl px-3.5 py-2.5 text-xs text-stone-200 focus:outline-none focus:border-amber-500"
+            />
+          </div>
+        )}
+      </section>
 
       {/* 4. Weekly Performance (Last 7 Days) */}
-      <div className="bg-stone-900/90 border border-stone-800 rounded-3xl p-6 md:p-8 space-y-4 shadow-xl">
-        <div className="flex items-center justify-between border-b border-stone-800 pb-3">
+      <section className="bg-stone-900/90 border border-stone-800 rounded-3xl p-6 md:p-8 space-y-4 shadow-xl">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-stone-800 pb-3">
           <div className="flex items-center gap-2">
             <TrendingUp className="w-5 h-5 text-amber-400" />
             <div>
-              <span className="text-xs uppercase tracking-wider text-amber-500 font-mono font-semibold block">
-                7-Day Momentum
-              </span>
+              <p className="text-xs text-amber-400 font-mono">7-Day Momentum</p>
               <h3 className="font-display text-lg font-bold text-stone-100">
                 Weekly Performance (Last 7 Days)
               </h3>
@@ -319,56 +407,56 @@ export const CalendarHistory: React.FC<CalendarHistoryProps> = ({
         </div>
 
         {/* 7-day Bar/Card Layout */}
-        <div className="grid grid-cols-7 gap-2 pt-1">
+        <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-7 gap-2 pt-1">
           {weeklyData.map((w) => {
             const isToday = w.date === todayStr;
             return (
-              <div
+              <button
                 key={w.date}
                 onClick={() => onSelectDate(w.date)}
-                className={`p-3 rounded-2xl border text-center flex flex-col items-center justify-between gap-2 transition-all cursor-pointer ${
+                className={`p-3 rounded-2xl border text-center flex flex-col items-center justify-between gap-2 transition-colors cursor-pointer ${
                   isToday
-                    ? 'bg-amber-950/50 border-amber-600/70 shadow-md'
+                    ? 'bg-amber-950/50 border-amber-600/70'
                     : 'bg-stone-950 border-stone-800 hover:border-stone-700'
                 }`}
               >
-                <span className={`text-[11px] font-mono font-bold ${isToday ? 'text-amber-300' : 'text-stone-400'}`}>
+                <span className={`text-xs font-mono font-bold ${isToday ? 'text-amber-300' : 'text-stone-300'}`}>
                   {w.dayLabel}
                 </span>
 
-                <div className="space-y-1 my-1">
-                  <div className="text-xs font-mono font-extrabold text-amber-400">
-                    {w.malas} <span className="text-[10px] font-normal text-stone-500">Mala</span>
+                <div className="space-y-1 my-1 font-mono tabular-nums">
+                  <div className="text-xs font-extrabold text-amber-400">
+                    {w.malas} <span className="text-[11px] font-normal text-stone-400">Mala</span>
                   </div>
-                  <div className="text-xs font-mono font-bold text-indigo-300">
+                  <div className="text-xs font-bold text-indigo-300">
                     {w.dhyanaMinutes}m
                   </div>
                 </div>
 
                 <span
-                  className={`text-[9px] uppercase font-mono px-1.5 py-0.5 rounded ${
+                  className={`text-[11px] capitalize font-mono font-medium ${
                     w.status === 'complete'
-                      ? 'bg-amber-500/20 text-amber-300'
+                      ? 'text-emerald-400'
                       : w.status === 'partial'
-                      ? 'bg-stone-800 text-stone-400'
-                      : 'bg-stone-900 text-stone-600'
+                      ? 'text-amber-300'
+                      : 'text-stone-500'
                   }`}
                 >
                   {w.status}
                 </span>
-              </div>
+              </button>
             );
           })}
         </div>
-      </div>
+      </section>
 
       {/* 5. Monthly Niyam Consistency (Individual Niyam Adherence) */}
-      <div className="bg-stone-900/90 border border-stone-800 rounded-3xl p-6 md:p-8 space-y-4 shadow-xl">
+      <section className="bg-stone-900/90 border border-stone-800 rounded-3xl p-6 md:p-8 space-y-4 shadow-xl">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-stone-800 pb-3">
           <div>
-            <span className="text-xs uppercase tracking-wider text-amber-500 font-mono font-semibold block">
-              30-Day Diagnostic
-            </span>
+            <p className="text-xs text-amber-400 font-mono">
+              {niyamConsistency[0]?.totalDays || 30}-Day Diagnostic
+            </p>
             <h3 className="font-display text-lg font-bold text-stone-100">
               Monthly Niyam Consistency
             </h3>
@@ -388,50 +476,48 @@ export const CalendarHistory: React.FC<CalendarHistoryProps> = ({
                 key={item.key}
                 className="p-3.5 rounded-xl bg-stone-950 border border-stone-800 space-y-2"
               >
-                <div className="flex items-center justify-between text-xs">
+                <div className="flex items-center justify-between gap-2 text-xs">
                   <span className="font-medium text-stone-200">
                     {item.label}
                   </span>
                   <span
-                    className={`font-mono font-bold ${
-                      isHigh ? 'text-amber-400' : isLow ? 'text-red-400' : 'text-stone-300'
+                    className={`font-mono tabular-nums font-bold shrink-0 ${
+                      isHigh ? 'text-amber-400' : isLow ? 'text-rose-400' : 'text-stone-300'
                     }`}
                   >
                     {item.percent}% ({item.completedDays}/{item.totalDays}d)
                   </span>
                 </div>
 
-                {/* Progress bar */}
+                {/* Progress bar (true 0% when 0 completed) */}
                 <div className="w-full bg-stone-900 rounded-full h-1.5 overflow-hidden">
                   <div
                     className={`h-full rounded-full transition-all duration-500 ${
-                      isHigh ? 'bg-amber-500' : isLow ? 'bg-red-500' : 'bg-stone-400'
+                      isHigh ? 'bg-amber-500' : isLow ? 'bg-rose-500' : 'bg-stone-400'
                     }`}
-                    style={{ width: `${Math.max(2, item.percent)}%` }}
+                    style={{ width: `${item.percent}%` }}
                   />
                 </div>
               </div>
             );
           })}
         </div>
-      </div>
+      </section>
 
       {/* 6. Failure Pattern Tracking (Recurring Root Cause Analysis) */}
-      <div className="bg-stone-900/90 border border-red-950/60 rounded-3xl p-6 md:p-8 space-y-4 shadow-xl">
+      <section className="bg-stone-900/90 border border-red-950/60 rounded-3xl p-6 md:p-8 space-y-4 shadow-xl">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-stone-800 pb-3">
           <div className="flex items-center gap-2">
             <AlertTriangle className="w-5 h-5 text-red-400" />
             <div>
-              <span className="text-xs uppercase tracking-wider text-red-400 font-mono font-semibold block">
-                Root Cause Recurrence
-              </span>
+              <p className="text-xs text-red-400 font-mono">Root Cause Recurrence</p>
               <h3 className="font-display text-lg font-bold text-stone-100">
                 Failure Pattern Tracking
               </h3>
             </div>
           </div>
           <p className="text-xs text-stone-400">
-            Frequency of your exact mental traps across the challenge
+            Frequency of logged mental traps across the challenge
           </p>
         </div>
 
@@ -445,21 +531,21 @@ export const CalendarHistory: React.FC<CalendarHistoryProps> = ({
                 {f.label}
               </span>
               <div className="flex items-baseline justify-between pt-1">
-                <span className="text-[11px] text-stone-500">Past 30 Days:</span>
-                <span className={`font-mono text-sm font-bold ${f.count30Days > 0 ? 'text-red-400' : 'text-stone-400'}`}>
+                <span className="text-xs text-stone-400">Past 30 Days:</span>
+                <span className={`font-mono tabular-nums text-sm font-bold ${f.count30Days > 0 ? 'text-red-400' : 'text-stone-400'}`}>
                   {f.count30Days} times
                 </span>
               </div>
               <div className="flex items-baseline justify-between border-t border-stone-900 pt-1">
-                <span className="text-[11px] text-stone-500">All-Time Total:</span>
-                <span className="font-mono text-xs text-stone-300 font-semibold">
+                <span className="text-xs text-stone-400">All-Time Total:</span>
+                <span className="font-mono tabular-nums text-xs text-stone-300 font-semibold">
                   {f.countTotal} times
                 </span>
               </div>
             </div>
           ))}
         </div>
-      </div>
+      </section>
     </div>
   );
 };

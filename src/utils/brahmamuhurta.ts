@@ -17,6 +17,14 @@ export interface BrahmamuhurtaDetails {
   lastVerified?: string;
 }
 
+function getLocalDateIso(): string {
+  const now = new Date();
+  const y = now.getFullYear();
+  const m = String(now.getMonth() + 1).padStart(2, '0');
+  const d = String(now.getDate()).padStart(2, '0');
+  return `${y}-${m}-${d}`;
+}
+
 export function formatMinutesToAmPm(totalMinutes: number): string {
   let normalized = Math.round(totalMinutes) % 1440;
   if (normalized < 0) normalized += 1440;
@@ -88,7 +96,7 @@ export function getBrahmamuhurtaForDate(
     isConfirmedAndLocked: location.isConfirmedAndLocked,
     timezone: location.timezone,
     isCrossChecked,
-    lastVerified: location.lastVerified || new Date().toISOString().split('T')[0],
+    lastVerified: location.lastVerified || getLocalDateIso(),
   };
 }
 
@@ -119,7 +127,7 @@ export function detectUserCoordinates(): Promise<SolarLocation> {
           longitude: pos.coords.longitude,
           timezone: tz,
           isConfirmedAndLocked: true,
-          lastVerified: new Date().toISOString().split('T')[0],
+          lastVerified: getLocalDateIso(),
         });
       },
       (err) => {

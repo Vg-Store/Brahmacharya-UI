@@ -24,13 +24,13 @@ export const IndriyaSection: React.FC<IndriyaSectionProps> = ({ checks, onToggle
           </h3>
         </div>
 
-        <div className="flex items-center gap-2">
-          <span className="text-xs font-mono text-stone-400">
+        <div className="flex items-center gap-3 text-xs font-mono tabular-nums">
+          <span className="text-stone-400">
             Guarded: <strong className="text-amber-300">{completedCount}/{totalItems}</strong>
           </span>
           {isAllGuarded && (
-            <span className="text-[11px] bg-emerald-950/80 border border-emerald-600/40 text-emerald-300 px-2 py-0.5 rounded-full flex items-center gap-1 font-medium">
-              <ShieldCheck className="w-3.5 h-3.5" />
+            <span className="text-emerald-300 inline-flex items-center gap-1 font-medium">
+              <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
               <span>Full Vash Maintained</span>
             </span>
           )}

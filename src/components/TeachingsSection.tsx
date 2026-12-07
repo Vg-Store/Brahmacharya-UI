@@ -61,6 +61,7 @@ const BHAJAN_MARG_TEACHINGS: TeachingItem[] = [
 
 export const TeachingsSection: React.FC = () => {
   const [selectedIdx, setSelectedIdx] = useState(0);
+  const [imgError, setImgError] = useState(false);
 
   const activeTeaching = BHAJAN_MARG_TEACHINGS[selectedIdx];
 
@@ -73,25 +74,29 @@ export const TeachingsSection: React.FC = () => {
     <div className="space-y-6 max-w-5xl mx-auto">
       {/* Verified Master Profile Banner */}
       <div className="bg-stone-900 border border-stone-800 rounded-3xl overflow-hidden shadow-2xl relative">
-        <div className="flex flex-col md:flex-row items-center">
-          <div className="w-full md:w-80 h-72 md:h-88 shrink-0 bg-stone-950 relative overflow-hidden">
-            <img
-              src="/images/premanand_ji_wisdom_1790517214649.jpg"
-              alt="Pujya Shri Hit Premanand Govind Sharan Ji Maharaj"
-              referrerPolicy="no-referrer"
-              className="w-full h-full object-cover object-top brightness-95"
-            />
+        <div className="flex flex-col md:flex-row items-stretch">
+          <div className="w-full md:w-80 h-72 md:h-auto shrink-0 bg-gradient-to-br from-amber-950/50 via-stone-950 to-stone-900 relative overflow-hidden">
+            {!imgError && (
+              <img
+                src="/images/premanand_ji_wisdom_1790517214649.jpg"
+                alt="Pujya Shri Hit Premanand Govind Sharan Ji Maharaj"
+                referrerPolicy="no-referrer"
+                onError={() => setImgError(true)}
+                className="w-full h-full object-cover object-top brightness-95"
+              />
+            )}
             <div className="absolute inset-0 bg-gradient-to-t md:bg-gradient-to-r from-stone-900 via-transparent to-transparent" />
           </div>
 
           <div className="p-6 md:p-8 space-y-3.5 flex-1">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="text-xs uppercase tracking-widest text-amber-500 font-semibold font-mono">
+            <div className="flex flex-wrap items-center gap-2 text-xs font-mono">
+              <span className="text-amber-400 font-semibold">
                 Verified Reference &amp; Spiritual Guide
               </span>
-              <span className="text-[11px] bg-emerald-950/80 border border-emerald-600/50 text-emerald-300 px-2 py-0.5 rounded-full flex items-center gap-1 font-medium">
+              <span aria-hidden="true" className="text-stone-600">·</span>
+              <span className="text-emerald-300 inline-flex items-center gap-1 font-medium">
                 <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
-                <span>Bhajan Marg · Vrindavan</span>
+                <span>Bhajan Marg, Vrindavan</span>
               </span>
             </div>
 
@@ -107,14 +112,11 @@ export const TeachingsSection: React.FC = () => {
               "Brahmacharya is the life-breath of spiritual power and character. Guard your senses, protect your vital energy, live in joyous execution of your Dincharya, and never surrender your soul to the illusions of sensory distractions."
             </p>
 
-            <div className="pt-2 flex flex-wrap items-center gap-2 text-xs">
-              <span className="text-stone-400">Official Channel:</span>
-              <span className="px-2.5 py-1 rounded-lg bg-stone-950 border border-stone-800 text-stone-200 font-medium">
-                Bhajan Marg (भजन मार्ग)
-              </span>
-              <span className="px-2.5 py-1 rounded-lg bg-stone-950 border border-stone-800 text-stone-400">
-                Ekantik Vartalap on Brahmacharya
-              </span>
+            <div className="pt-2 flex flex-wrap items-center gap-2 text-xs text-stone-400">
+              <span>Source:</span>
+              <span className="text-stone-200 font-medium">Bhajan Marg (भजन मार्ग)</span>
+              <span aria-hidden="true">·</span>
+              <span>Ekantik Vartalap on Brahmacharya</span>
             </div>
           </div>
         </div>
@@ -163,7 +165,7 @@ export const TeachingsSection: React.FC = () => {
             <Quote className="w-8 h-8 text-amber-500/20 shrink-0" />
           </div>
 
-          <div className="relative pl-4 border-l-2 border-amber-500/60">
+          <div className="rounded-xl bg-stone-950/60 border border-stone-800/80 p-4">
             <p className="font-serif-prose text-sm md:text-base text-stone-200 leading-relaxed italic">
               "{activeTeaching.quote}"
             </p>

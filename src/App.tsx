@@ -66,10 +66,34 @@ export default function App() {
     });
   };
 
+  const handleUpdateLogForDate = (date: string, updatedFields: Partial<DailyLog>) => {
+    setData((prev) => {
+      const existing = prev.dailyLogs[date] || createEmptyDailyLog(date);
+      return {
+        ...prev,
+        dailyLogs: {
+          ...prev.dailyLogs,
+          [date]: {
+            ...existing,
+            ...updatedFields,
+          },
+        },
+      };
+    });
+  };
+
   const handleUpdateSankalp = (newText: string) => {
     setData((prev) => ({
       ...prev,
       sankalpText: newText,
+    }));
+  };
+
+  const handleUpdateStartDate = (newStartDate: string) => {
+    if (!newStartDate) return;
+    setData((prev) => ({
+      ...prev,
+      startDate: newStartDate,
     }));
   };
 
@@ -92,7 +116,6 @@ export default function App() {
         activeTab={activeTab}
         setActiveTab={setActiveTab}
         onOpenUrgeInterceptor={() => setIsUrgeOpen(true)}
-        dayNumber={dayNumber}
       />
 
       {/* Main Content Area */}
@@ -136,6 +159,8 @@ export default function App() {
               setSelectedDate(date);
             }}
             onImportData={handleImportData}
+            onUpdateLogForDate={handleUpdateLogForDate}
+            onUpdateStartDate={handleUpdateStartDate}
             onGoToTodayDincharya={() => setActiveTab('today')}
           />
         )}

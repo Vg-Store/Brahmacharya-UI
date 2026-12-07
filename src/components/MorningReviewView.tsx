@@ -74,7 +74,7 @@ export const MorningReviewView: React.FC<MorningReviewViewProps> = ({
             <Flame className="w-3.5 h-3.5 fill-amber-400/20" />
             <span>My Sacred Sankalp (Recite with Full Conviction):</span>
           </div>
-          <p className="font-serif-prose text-xs md:text-sm text-stone-200 leading-relaxed italic pl-3 border-l-2 border-amber-500">
+          <p className="font-serif-prose text-xs md:text-sm text-stone-200 leading-relaxed italic">
             "{sankalpText}"
           </p>
         </div>

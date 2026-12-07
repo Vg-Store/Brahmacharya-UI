@@ -6,6 +6,7 @@ import {
   detectUserCoordinates,
 } from '../utils/brahmamuhurta';
 import { SolarLocation, POPULAR_LOCATIONS, getDefaultLocation } from '../utils/solar';
+import { getTodayDateString } from '../utils/storage';
 
 interface BrahmamuhurtaCardProps {
   location?: SolarLocation;
@@ -24,6 +25,7 @@ export const BrahmamuhurtaCard: React.FC<BrahmamuhurtaCardProps> = ({
   const [gpsError, setGpsError] = useState<string | null>(null);
   const [showLocationPicker, setShowLocationPicker] = useState(!location.isConfirmedAndLocked);
   const [isVerifying, setIsVerifying] = useState(false);
+  const [imgError, setImgError] = useState(false);
 
   const todayMuhurta = getBrahmamuhurtaForDate(new Date(), location);
   const tomorrowMuhurta = getTomorrowBrahmamuhurta(location);
@@ -47,7 +49,7 @@ export const BrahmamuhurtaCard: React.FC<BrahmamuhurtaCardProps> = ({
     onUpdateLocation({
       ...city,
       isConfirmedAndLocked: true,
-      lastVerified: new Date().toISOString().split('T')[0],
+      lastVerified: getTodayDateString(),
     });
     setShowLocationPicker(false);
   };
@@ -55,7 +57,7 @@ export const BrahmamuhurtaCard: React.FC<BrahmamuhurtaCardProps> = ({
   const handleManualReverify = () => {
     setIsVerifying(true);
     setTimeout(() => {
-      const todayStr = new Date().toISOString().split('T')[0];
+      const todayStr = getTodayDateString();
       onUpdateLocation({
         ...location,
         lastVerified: todayStr,
@@ -67,31 +69,34 @@ export const BrahmamuhurtaCard: React.FC<BrahmamuhurtaCardProps> = ({
   return (
     <div className="bg-stone-900/90 border border-stone-800 rounded-2xl overflow-hidden shadow-lg space-y-0">
       {/* Visual Header with dawn banner */}
-      <div className="relative h-28 w-full bg-stone-950 overflow-hidden">
-        <img
-          src="/images/brahmamuhurta_dawn_1790517184828.jpg"
-          alt="Brahmamuhurta Sacred Dawn"
-          referrerPolicy="no-referrer"
-          className="w-full h-full object-cover object-center opacity-40 brightness-90"
-        />
+      <div className="relative h-28 w-full bg-gradient-to-br from-amber-950/50 via-stone-950 to-indigo-950/40 overflow-hidden">
+        {!imgError && (
+          <img
+            src="/images/brahmamuhurta_dawn_1790517184828.jpg"
+            alt="Brahmamuhurta Sacred Dawn"
+            referrerPolicy="no-referrer"
+            onError={() => setImgError(true)}
+            className="w-full h-full object-cover object-center opacity-40 brightness-90"
+          />
+        )}
         <div className="absolute inset-0 bg-gradient-to-t from-stone-900 via-stone-900/50 to-transparent" />
 
-        <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between">
+        <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <Sunrise className="w-5 h-5 text-amber-400" />
+            <Sunrise className="w-5 h-5 text-amber-400 shrink-0" />
             <span className="font-display text-base font-bold text-amber-200">
               Brahmamuhurta Timing
             </span>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-3">
             {location.isConfirmedAndLocked ? (
-              <span className="text-[10px] text-emerald-400 bg-emerald-950/80 border border-emerald-700/50 px-2 py-0.5 rounded flex items-center gap-1 font-mono">
+              <span className="text-[11px] text-emerald-300 flex items-center gap-1 font-mono whitespace-nowrap">
                 <Lock className="w-3 h-3" />
-                <span>Locked Location</span>
+                <span>Locked</span>
               </span>
             ) : (
-              <span className="text-[10px] text-amber-400 bg-amber-950/80 border border-amber-700/50 px-2 py-0.5 rounded flex items-center gap-1 font-mono">
+              <span className="text-[11px] text-amber-300 flex items-center gap-1 font-mono whitespace-nowrap">
                 <AlertCircle className="w-3 h-3" />
                 <span>Setup Required</span>
               </span>
@@ -99,9 +104,9 @@ export const BrahmamuhurtaCard: React.FC<BrahmamuhurtaCardProps> = ({
 
             <button
               onClick={() => setShowLocationPicker(!showLocationPicker)}
-              className="text-[11px] text-stone-300 hover:text-white bg-black/70 backdrop-blur-md px-2.5 py-1 rounded-lg border border-stone-700 flex items-center gap-1.5 transition-colors cursor-pointer"
+              className="text-xs text-stone-200 hover:text-white bg-black/70 backdrop-blur-md px-3 py-1 rounded-lg border border-stone-700 transition-colors cursor-pointer whitespace-nowrap shrink-0"
             >
-              <span>{showLocationPicker ? 'Close' : 'Change Location'}</span>
+              {showLocationPicker ? 'Close' : 'Change Location'}
             </button>
           </div>
         </div>

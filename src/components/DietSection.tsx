@@ -46,10 +46,8 @@ export const DietSection: React.FC<DietSectionProps> = ({
         {/* Diagnostic Diet Summary */}
         <div className="flex items-center gap-2">
           <span
-            className={`text-xs font-mono px-2.5 py-1 rounded-full border ${
-              adheredCount === 4
-                ? 'bg-emerald-950/80 border-emerald-600/60 text-emerald-300'
-                : 'bg-amber-950/80 border-amber-600/50 text-amber-300'
+            className={`text-xs font-mono tabular-nums font-semibold ${
+              adheredCount === 4 ? 'text-emerald-300' : 'text-amber-300'
             }`}
           >
             Diet: {adheredCount}/4 Adhered

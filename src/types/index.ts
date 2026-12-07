@@ -93,8 +93,11 @@ export interface StreakInfo {
   currentStreak: number;
   longestStreak: number;
   totalCompletedDays: number;
+  totalPartialDays: number;
+  totalMissedDays: number;
   totalDaysElapsed: number;
   overallCompletionRate: number;
+  elapsedConsistencyRate: number;
 }
 
 export interface NiyamAdherence {

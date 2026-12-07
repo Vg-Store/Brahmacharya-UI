@@ -12,12 +12,31 @@ I follow Sattvic diet: no non-veg, no junk food, no water before/during/after me
 I strictly break the trap of: Planning → Information → Distraction → Overthinking → Living in the mind.
 I live with pure Dincharya, noble Character, and decisive Execution, keeping my Mann Prasanna.`;
 
-export function getTodayDateString(): string {
-  const now = new Date();
-  const year = now.getFullYear();
-  const month = String(now.getMonth() + 1).padStart(2, '0');
-  const day = String(now.getDate()).padStart(2, '0');
+export function formatLocalDate(date: Date): string {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  const day = String(date.getDate()).padStart(2, '0');
   return `${year}-${month}-${day}`;
+}
+
+export function parseLocalDate(dateStr: string): Date {
+  const parts = dateStr.split('-').map(Number);
+  if (parts.length !== 3 || parts.some(Number.isNaN)) {
+    const now = new Date();
+    return new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  }
+  const [year, month, day] = parts;
+  return new Date(year, month - 1, day);
+}
+
+export function addDays(dateStr: string, offsetDays: number): string {
+  const d = parseLocalDate(dateStr);
+  d.setDate(d.getDate() + offsetDays);
+  return formatLocalDate(d);
+}
+
+export function getTodayDateString(): string {
+  return formatLocalDate(new Date());
 }
 
 export function createEmptyDailyLog(date: string): DailyLog {
@@ -206,31 +225,33 @@ export function getDayStatus(log: DailyLog | undefined): 'complete' | 'partial' 
 }
 
 
-export function calculateCurrentDayNumber(startDateStr: string, todayStr: string): number {
-  const start = new Date(startDateStr);
-  const current = new Date(todayStr);
+export function calculateCurrentDayNumber(startDateStr: string, targetDateStr: string): number {
+  const start = parseLocalDate(startDateStr);
+  const current = parseLocalDate(targetDateStr);
   const diffTime = current.getTime() - start.getTime();
-  const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
+  const diffDays = Math.round(diffTime / (1000 * 60 * 60 * 24));
   return Math.max(1, diffDays + 1);
 }
 
 export function calculateStreaks(data: ChallengeData): StreakInfo {
   const totalDays = data.targetDays || 180;
   const todayStr = getTodayDateString();
-  const start = new Date(data.startDate);
-  const today = new Date(todayStr);
+  const start = parseLocalDate(data.startDate);
+  const today = parseLocalDate(todayStr);
 
   const diffTime = today.getTime() - start.getTime();
-  const totalDaysElapsed = Math.min(totalDays, Math.max(1, Math.floor(diffTime / (1000 * 60 * 60 * 24)) + 1));
+  const rawDaysElapsed = Math.max(1, Math.round(diffTime / (1000 * 60 * 60 * 24)) + 1);
+  const totalDaysElapsed = Math.min(totalDays, rawDaysElapsed);
 
   let totalCompletedDays = 0;
+  let totalPartialDays = 0;
+  let totalMissedDays = 0;
   let longestStreak = 0;
   let tempStreak = 0;
 
   for (let i = 0; i < totalDaysElapsed; i++) {
-    const d = new Date(start);
-    d.setDate(d.getDate() + i);
-    const dateStr = d.toISOString().split('T')[0];
+    const d = new Date(start.getFullYear(), start.getMonth(), start.getDate() + i);
+    const dateStr = formatLocalDate(d);
     const log = data.dailyLogs[dateStr];
     const status = getDayStatus(log);
 
@@ -241,6 +262,11 @@ export function calculateStreaks(data: ChallengeData): StreakInfo {
         longestStreak = tempStreak;
       }
     } else {
+      if (status === 'partial') {
+        totalPartialDays++;
+      } else {
+        totalMissedDays++;
+      }
       tempStreak = 0;
     }
   }
@@ -250,32 +276,33 @@ export function calculateStreaks(data: ChallengeData): StreakInfo {
   const todayLog = data.dailyLogs[todayStr];
   const todayStatus = getDayStatus(todayLog);
 
-  let checkDate = new Date(today);
-  if (todayStatus !== 'complete') {
-    checkDate.setDate(checkDate.getDate() - 1);
-  }
+  let checkDateStr = todayStatus === 'complete' ? todayStr : addDays(todayStr, -1);
 
-  while (true) {
-    const checkDateStr = checkDate.toISOString().split('T')[0];
-    if (checkDateStr < data.startDate) break;
-
+  while (checkDateStr >= data.startDate) {
     const log = data.dailyLogs[checkDateStr];
     if (getDayStatus(log) === 'complete') {
       currentStreak++;
-      checkDate.setDate(checkDate.getDate() - 1);
+      checkDateStr = addDays(checkDateStr, -1);
     } else {
       break;
     }
   }
 
   const overallCompletionRate = Math.min(100, Math.round((totalCompletedDays / totalDays) * 100));
+  const elapsedConsistencyRate = Math.min(
+    100,
+    Math.round((totalCompletedDays / Math.max(1, totalDaysElapsed)) * 100)
+  );
 
   return {
     currentStreak,
     longestStreak,
     totalCompletedDays,
+    totalPartialDays,
+    totalMissedDays,
     totalDaysElapsed,
     overallCompletionRate,
+    elapsedConsistencyRate,
   };
 }
 
@@ -289,13 +316,12 @@ export interface DayPerformance {
 
 export function getWeeklyPerformance(data: ChallengeData): DayPerformance[] {
   const result: DayPerformance[] = [];
-  const today = new Date(getTodayDateString());
+  const todayStr = getTodayDateString();
   const dayNames = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 
   for (let i = 6; i >= 0; i--) {
-    const d = new Date(today);
-    d.setDate(d.getDate() - i);
-    const dateStr = d.toISOString().split('T')[0];
+    const dateStr = addDays(todayStr, -i);
+    const d = parseLocalDate(dateStr);
     const log = data.dailyLogs[dateStr];
     const malas = log?.malasCount || (log?.japCount ? Math.floor(log.japCount / 108) : 0);
     const dhyanaMinutes = log?.dhyanaMinutes || 0;
@@ -315,20 +341,20 @@ export function getWeeklyPerformance(data: ChallengeData): DayPerformance[] {
 }
 
 /**
- * Calculates consistency % for each individual Niyam for the current month (or past 30 days)
+ * Calculates consistency % for each individual Niyam for the past 30 days (or elapsed days if < 30)
  * Identifies which specific Niyam is repeatedly being missed with sub-rule diagnostics.
  */
 export function calculateNiyamConsistency(
   data: ChallengeData,
   daysCount = 30
 ): NiyamAdherence[] {
-  const today = new Date(getTodayDateString());
+  const todayStr = getTodayDateString();
+  const daysSinceStart = calculateCurrentDayNumber(data.startDate, todayStr);
+  const effectiveWindow = Math.max(1, Math.min(daysCount, daysSinceStart));
   const dates: string[] = [];
 
-  for (let i = 0; i < daysCount; i++) {
-    const d = new Date(today);
-    d.setDate(d.getDate() - i);
-    dates.push(d.toISOString().split('T')[0]);
+  for (let i = 0; i < effectiveWindow; i++) {
+    dates.push(addDays(todayStr, -i));
   }
 
   let brahmamuhurta = 0;
@@ -381,8 +407,8 @@ export function calculateNiyamConsistency(
     label,
     category,
     completedDays: count,
-    totalDays: daysCount,
-    percent: Math.round((count / daysCount) * 100),
+    totalDays: effectiveWindow,
+    percent: Math.round((count / effectiveWindow) * 100),
   });
 
   return [
@@ -408,13 +434,11 @@ export function calculateNiyamConsistency(
 }
 
 export function calculateFailurePatterns(data: ChallengeData): FailurePattern[] {
-  const today = new Date(getTodayDateString());
+  const todayStr = getTodayDateString();
   const dates30: string[] = [];
 
   for (let i = 0; i < 30; i++) {
-    const d = new Date(today);
-    d.setDate(d.getDate() - i);
-    dates30.push(d.toISOString().split('T')[0]);
+    dates30.push(addDays(todayStr, -i));
   }
 
   const traps = [
@@ -428,6 +452,9 @@ export function calculateFailurePatterns(data: ChallengeData): FailurePattern[] 
 
   const allDates = Object.keys(data.dailyLogs);
 
+  const hasYoutube = (details: string[] = []) =>
+    details.some((m) => m.toLowerCase().includes('youtube'));
+
   return traps.map((t) => {
     let count30 = 0;
     let countTotal = 0;
@@ -436,7 +463,7 @@ export function calculateFailurePatterns(data: ChallengeData): FailurePattern[] 
       const log = data.dailyLogs[d];
       if (!log) return;
       if (t.trap === 'planning' && log.trapAudit.fellIntoPlanningTrap) count30++;
-      if (t.trap === 'youtube' && log.trapAudit.consumedDistractionMedia && log.trapAudit.mediaDetails.includes('youtube')) count30++;
+      if (t.trap === 'youtube' && log.trapAudit.consumedDistractionMedia && hasYoutube(log.trapAudit.mediaDetails)) count30++;
       if (t.trap === 'media' && log.trapAudit.consumedDistractionMedia) count30++;
       if (t.trap === 'overthinking' && log.trapAudit.overthinkingLivingInMind) count30++;
       if (t.trap === 'livingInMind' && log.trapAudit.overthinkingLivingInMind) count30++;
@@ -447,7 +474,7 @@ export function calculateFailurePatterns(data: ChallengeData): FailurePattern[] 
       const log = data.dailyLogs[d];
       if (!log) return;
       if (t.trap === 'planning' && log.trapAudit.fellIntoPlanningTrap) countTotal++;
-      if (t.trap === 'youtube' && log.trapAudit.consumedDistractionMedia && log.trapAudit.mediaDetails.includes('youtube')) countTotal++;
+      if (t.trap === 'youtube' && log.trapAudit.consumedDistractionMedia && hasYoutube(log.trapAudit.mediaDetails)) countTotal++;
       if (t.trap === 'media' && log.trapAudit.consumedDistractionMedia) countTotal++;
       if (t.trap === 'overthinking' && log.trapAudit.overthinkingLivingInMind) countTotal++;
       if (t.trap === 'livingInMind' && log.trapAudit.overthinkingLivingInMind) countTotal++;
