@@ -53,7 +53,7 @@ const BHAJAN_MARG_TEACHINGS: TeachingItem[] = [
     sourceContext: 'Bhajan Marg · Mahima of the Holy Name',
     title: 'The Infallible Shield of Naam',
     quote:
-      'In this Kaliyuga, there is no greater power than the Holy Name. Whether it is Lord Ganapati’s auspicious name or Priya-Priyatam’s name, holding firmly to Naam cleanses all past sanskaras, burns away lustful tendencies, and grants steady intellect (Buddhi). Let not a single breath go in vain without divine remembrance.',
+      'In this Kaliyuga, there is no greater power than the Holy Name. Whether it is Shri Batuk Bhairav’s auspicious name or Priya-Priyatam’s name, holding firmly to Naam cleanses all past sanskaras, burns away lustful tendencies, and grants steady intellect (Buddhi). Let not a single breath go in vain without divine remembrance.',
     practicalRule: 'Keep a physical Mala or chant continuously whenever your mind is idle, turning every free moment into Sadhana.',
     bhajanMargInsight: 'Maharaj Ji’s entire life at Shri Hit Radha Keli Kunj in Vrindavan revolves around unbroken Naam Kirtan and devotion.',
   },

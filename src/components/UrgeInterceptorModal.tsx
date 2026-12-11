@@ -108,14 +108,19 @@ export const UrgeInterceptorModal: React.FC<UrgeInterceptorModalProps> = ({
           </p>
         </div>
 
-        {/* Emergency Ganapati Jap */}
+        {/* Emergency Batuk Bhairav Jap */}
         <div className="p-4 rounded-2xl bg-stone-900/70 border border-amber-900/30 space-y-3 text-center">
           <span className="text-xs font-semibold text-amber-400 block uppercase tracking-wider">
             Transmute Sensory Energy into Tejas
           </span>
-          <p className="font-display text-base font-bold text-stone-100">
-            Aum Gam Ganapataye Namaha
-          </p>
+          <div>
+            <p className="font-display text-lg font-bold text-amber-300">
+              ॐ बटुक भैरवाय नमः॥
+            </p>
+            <p className="text-xs text-stone-400 font-serif-prose italic mt-0.5">
+              Om Batuk Bhairavaya Namah
+            </p>
+          </div>
 
           <div className="flex items-center justify-center gap-3">
             <button

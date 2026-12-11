@@ -54,7 +54,7 @@ export const JapCounter: React.FC<JapCounterProps> = ({
             Naam Jap Sadhana · Mala Tracker
           </span>
           <h3 className="font-display text-lg font-bold text-stone-100">
-            Aum Gam Ganapataye Namaha
+            Om Batuk Bhairavaya Namah
           </h3>
         </div>
 
@@ -106,10 +106,10 @@ export const JapCounter: React.FC<JapCounterProps> = ({
       {/* Sacred Mantra Focus Display */}
       <div className="text-center py-3 px-4 rounded-xl bg-stone-950/80 border border-amber-900/30">
         <p className="font-display text-xl md:text-2xl text-amber-300 tracking-wide font-semibold">
-          ॐ गं गणपतये नमः
+          ॐ बटुक भैरवाय नमः॥
         </p>
         <p className="text-xs text-stone-400 mt-1 font-serif-prose italic">
-          "Aum Gam Ganapataye Namaha" · Destroyer of Lust &amp; Obstacles, Bestower of Purity &amp; Will
+          "Om Batuk Bhairavaya Namah" · Fierce Protector of Brahmacharya, Destroyer of Fear &amp; Sensual Bondage
         </p>
       </div>
 

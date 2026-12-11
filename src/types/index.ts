@@ -59,7 +59,7 @@ export interface DailyLog {
   dhyanaMinutes: number; // goal >= 48 min
 
   dhyanaCompleted: boolean;
-  japCount: number; // total repetitions of Aum Gam Ganapataye Namaha
+  japCount: number; // total repetitions of ॐ बटुक भैरवाय नमः॥ (Om Batuk Bhairavaya Namah)
   malasCount?: number; // total complete Malas (1 Mala = 108 repetitions)
   dietChecks: DietChecks;
   indriyavijayChecks: IndriyavijayChecks;

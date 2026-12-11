@@ -7,7 +7,7 @@ export const DEFAULT_SANKALP =
 I recognize that I am Bhagwan ke Ansh.
 My focus is Karma > Phala — detached from outcomes, anchoring in pure Execution.
 I establish Indriyavijay over my Eyes, Speech, Ears, and Touch.
-I rise in Brahmamuhurta, bathe without hot water, chant 'Aum Gam Ganapataye Namaha', and meditate in Siddhasana for 48 minutes.
+I rise in Brahmamuhurta, bathe without hot water, chant 'ॐ बटुक भैरवाय नमः॥', and meditate in Siddhasana for 48 minutes.
 I follow Sattvic diet: no non-veg, no junk food, no water before/during/after meals, no excessively hot or spicy food.
 I strictly break the trap of: Planning → Information → Distraction → Overthinking → Living in the mind.
 I live with pure Dincharya, noble Character, and decisive Execution, keeping my Mann Prasanna.`;
@@ -130,6 +130,9 @@ export function loadChallengeData(): ChallengeData {
     const today = getTodayDateString();
     if (!parsed.startDate) {
       parsed.startDate = today;
+    }
+    if (typeof parsed.sankalpText === 'string' && parsed.sankalpText.includes('Aum Gam Ganapataye Namaha')) {
+      parsed.sankalpText = parsed.sankalpText.replaceAll('Aum Gam Ganapataye Namaha', 'ॐ बटुक भैरवाय नमः॥');
     }
     if (!parsed.dailyLogs[today]) {
       parsed.dailyLogs[today] = createEmptyDailyLog(today);
@@ -417,7 +420,7 @@ export function calculateNiyamConsistency(
   return [
     toAdherence('brahmamuhurta', 'Brahmamuhurta Awakening', 'Spiritual', brahmamuhurta),
     toAdherence('dhyana', 'Dhyana in Siddhasana (≥ 48m)', 'Spiritual', dhyana),
-    toAdherence('naamJap', 'Naam Jap (Aum Gam Ganapataye)', 'Spiritual', naamJap),
+    toAdherence('naamJap', 'Naam Jap (Om Batuk Bhairavaya Namah)', 'Spiritual', naamJap),
     toAdherence('bathWithoutHot', 'Bath Without Hot Water', 'Physical', bathWithoutHotWater),
     toAdherence('dietNoWater', 'Diet: No water before/during/after meals', 'Physical', dietNoWater),
     toAdherence('dietNoSpicy', 'Diet: No excessively hot/spicy food', 'Physical', dietNoSpicy),

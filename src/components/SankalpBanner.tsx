@@ -142,7 +142,7 @@ export const SankalpBanner: React.FC<SankalpBannerProps> = ({
 
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-1">
             <div className="text-xs text-stone-400">
-              <span>Naam Jap: <strong className="text-stone-200">Aum Gam Ganapataye Namaha</strong></span>
+              <span>Naam Jap: <strong className="text-stone-200">ॐ बटुक भैरवाय नमः॥</strong> (Om Batuk Bhairavaya Namah)</span>
             </div>
 
             <button
